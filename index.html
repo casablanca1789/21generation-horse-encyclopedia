@@ -96,7 +96,7 @@ $("styleFields").innerHTML=runningStyles.map(k=>selectField(k)).join("");
 $("abilityFields").innerHTML=abilities.map(k=>`<div class="stat"><span>${k}</span><select data-rating="${k}">${gradeOptions()}</select><b class="rank">—</b></div>`).join("");
 $("rangeGrade").innerHTML=gradeOptions();
 function ratingsFromForm(){let o={};document.querySelectorAll("[data-rating]").forEach(s=>o[s.dataset.rating]=s.value);return o}
-function setRatings(o={}){document.querySelectorAll("[data-rating]").forEach(s=>{s.value=o[s.dataset.rating]||"A"})}
+function setRatings(o={}){document.querySelectorAll("[data-rating]").forEach(s=>{s.value=o[s.dataset.rating]||"-"})}
 function persist(){localStorage.setItem("horseBook",JSON.stringify(horses))}
 function show(which){["bookView","formView","detailView"].forEach(id=>$(id).classList.toggle("hidden",id!==which));$("tabBook").classList.toggle("primary",which==="bookView"||which==="detailView");$("tabAdd").classList.toggle("primary",which==="formView")}
 function renderList(){let q=$("search").value.toLowerCase();$("count").textContent=horses.length+"頭";let list=horses.map((h,i)=>({...h,index:i})).filter(h=>h.name.toLowerCase().includes(q));$("horseList").innerHTML=list.map(h=>`<button class="horse-tile" data-open="${h.index}">${h.photo?`<img src="${h.photo}">`:`<div style="height:118px;display:grid;place-items:center;color:#718477;font-size:34px">♞</div>`}<div class="tile-info"><strong>${esc(h.name)}</strong><span class="muted">${esc(h.sex)}・${esc(h.coat)}</span></div></button>`).join("");$("empty").classList.toggle("hidden",list.length>0)}
