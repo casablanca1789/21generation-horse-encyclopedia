@@ -82,11 +82,11 @@ footer{position:fixed;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(
 </main>
 <footer>データはこの端末のブラウザ内に保存されます</footer>
 <script>
-const grades=["SS","S","A","B","C","D","E","F","G"];
-const surfaces=["芝","ダート","ポリトラック","AW"];
+const grades=["SS","S","A","B","C","D","E","F","-"];
+const surfaces=["芝","ダート","ポリトラック","オールウェザー"];
 const runningStyles=["逃げ","先行","差し","追込"];
-const abilities=["スピード","スタミナ","パワー","ガッツ","スマート"];
-const rankValue={"SS":9,"S":8,"A":7,"B":6,"C":5,"D":4,"E":3,"F":2,"G":1};
+const abilities=["スピード","アクセル","スタミナ","パワー","ガッツ"];
+const rankValue={"SS":9,"S":8,"A":7,"B":6,"C":5,"D":4,"E":3,"F":2,"-":1};
 let horses=JSON.parse(localStorage.getItem("horseBook")||"[]"), ranges=[], photoData="", editing=null;
 const $=id=>document.getElementById(id);
 function gradeOptions(value="A"){return grades.map(g=>`<option ${g===value?"selected":""}>${g}</option>`).join("")}
